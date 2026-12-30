@@ -2,43 +2,43 @@
 outline: deep
 ---
 
-# Compile-Time Flags {#compile-time-flags}
+# فلگ‌های زمان کامپایل {#compile-time-flags}
 
 :::tip
-Compile-time flags only apply when using the `esm-bundler` build of Vue (i.e. `vue/dist/vue.esm-bundler.js`).
+فلگ‌های زمان کامپایل فقط هنگام استفاده از بیلد `esm-bundler` Vue (یعنی `vue/dist/vue.esm-bundler.js`) اعمال می‌شوند.
 :::
 
-When using Vue with a build step, it is possible to configure a number of compile-time flags to enable / disable certain features. The benefit of using compile-time flags is that features disabled this way can be removed from the final bundle via tree-shaking.
+هنگام استفاده از Vue همراه با یک مرحلهٔ بیلد، می‌توان تعدادی فلگ زمان کامپایل را برای فعال یا غیرفعال کردن برخی قابلیت‌ها پیکربندی کرد. مزیت استفاده از فلگ‌های زمان کامپایل این است که قابلیت‌های غیرفعال‌شده به این روش می‌توانند از طریق tree-shaking از باندل نهایی حذف شوند.
 
-Vue will work even if these flags are not explicitly configured. However, it is recommended to always configure them so that the relevant features can be properly removed when possible.
+Vue حتی اگر این فلگ‌ها به‌صراحت پیکربندی نشده باشند هم کار خواهد کرد. با این حال، توصیه می‌شود همیشه آن‌ها را پیکربندی کنید تا قابلیت‌های مربوطه در صورت امکان به‌درستی حذف شوند.
 
-See [Configuration Guides](#configuration-guides) on how to configure them depending on your build tool.
+برای نحوهٔ پیکربندی آن‌ها بسته به ابزار بیلد خود، [راهنمای پیکربندی](#configuration-guides) را ببینید.
 
 ## `__VUE_OPTIONS_API__` {#VUE_OPTIONS_API}
 
-- **Default:** `true`
+- **پیش‌فرض:** `true`
 
-  Enable / disable Options API support. Disabling this will result in smaller bundles, but may affect compatibility with 3rd party libraries if they rely on Options API.
+  پشتیبانی از Options API را فعال یا غیرفعال می‌کند. غیرفعال کردن آن به باندل‌های کوچک‌تری منجر می‌شود، اما اگر کتابخانه‌های شخص ثالث به Options API وابسته باشند، ممکن است بر سازگاری با آن‌ها اثر بگذارد.
 
 ## `__VUE_PROD_DEVTOOLS__` {#VUE_PROD_DEVTOOLS}
 
-- **Default:** `false`
+- **پیش‌فرض:** `false`
 
-  Enable / disable devtools support in production builds. This will result in more code included in the bundle, so it is recommended to only enable this for debugging purposes.
+  پشتیبانی از devtools را در بیلدهای production فعال یا غیرفعال می‌کند. این کار کد بیشتری را در باندل قرار می‌دهد، بنابراین توصیه می‌شود فقط برای اهداف اشکال‌زدایی فعال شود.
 
 ## `__VUE_PROD_HYDRATION_MISMATCH_DETAILS__` {#VUE_PROD_HYDRATION_MISMATCH_DETAILS}
 
-- **Default:** `false`
+- **پیش‌فرض:** `false`
 
-  Enable/disable detailed warnings for hydration mismatches in production builds. This will result in more code included in the bundle, so it is recommended to only enable this for debugging purposes.
+  هشدارهای دقیق مربوط به عدم تطابق hydration را در بیلدهای production فعال یا غیرفعال می‌کند. این کار کد بیشتری را در باندل قرار می‌دهد، بنابراین توصیه می‌شود فقط برای اهداف اشکال‌زدایی فعال شود.
 
-- Only available in 3.4+
+- فقط در نسخهٔ 3.4 به بعد در دسترس است
 
-## Configuration Guides {#configuration-guides}
+## راهنمای پیکربندی {#configuration-guides}
 
 ### Vite {#vite}
 
-`@vitejs/plugin-vue` automatically provides default values for these flags. To change the default values, use Vite's [`define` config option](https://vite.dev/config/shared-options.html#define):
+`@vitejs/plugin-vue` به‌صورت خودکار مقادیر پیش‌فرض این فلگ‌ها را فراهم می‌کند. برای تغییر مقادیر پیش‌فرض، از گزینهٔ پیکربندی [`define`](https://vite.dev/config/shared-options.html#define) در Vite استفاده کنید:
 
 ```js [vite.config.js]
 import { defineConfig } from 'vite'
@@ -53,7 +53,7 @@ export default defineConfig({
 
 ### vue-cli {#vue-cli}
 
-`@vue/cli-service` automatically provides default values for some of these flags. To configure /change the values:
+`@vue/cli-service` به‌صورت خودکار مقادیر پیش‌فرض برخی از این فلگ‌ها را فراهم می‌کند. برای پیکربندی یا تغییر مقادیر:
 
 ```js [vue.config.js]
 module.exports = {
@@ -72,7 +72,7 @@ module.exports = {
 
 ### webpack {#webpack}
 
-Flags should be defined using webpack's [DefinePlugin](https://webpack.js.org/plugins/define-plugin/):
+فلگ‌ها باید با استفاده از [DefinePlugin](https://webpack.js.org/plugins/define-plugin/) وب‌پک تعریف شوند:
 
 ```js [webpack.config.js]
 module.exports = {
@@ -89,7 +89,7 @@ module.exports = {
 
 ### Rollup {#rollup}
 
-Flags should be defined using [@rollup/plugin-replace](https://github.com/rollup/plugins/tree/master/packages/replace):
+فلگ‌ها باید با استفاده از [@rollup/plugin-replace](https://github.com/rollup/plugins/tree/master/packages/replace) تعریف شوند:
 
 ```js [rollup.config.js]
 import replace from '@rollup/plugin-replace'
