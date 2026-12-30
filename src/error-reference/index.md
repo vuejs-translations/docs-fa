@@ -9,22 +9,22 @@ onMounted(() => {
 })
 </script>
 
-# Production Error Code Reference {#error-reference}
+# مرجع کدهای خطای پروداکشن {#error-reference}
 
-## Runtime Errors {#runtime-errors}
+## خطاهای زمان اجرا {#runtime-errors}
 
-In production builds, the 3rd argument passed to the following error handler APIs will be a short code instead of the full information string:
+در بیلدهای پروداکشن، آرگومان سوم که به APIهای مدیریت خطای زیر داده می‌شود، به جای رشته‌ی کامل اطلاعات، یک کد کوتاه خواهد بود:
 
 - [`app.config.errorHandler`](/api/application#app-config-errorhandler)
 - [`onErrorCaptured`](/api/composition-api-lifecycle#onerrorcaptured) (Composition API)
 - [`errorCaptured`](/api/options-lifecycle#errorcaptured) (Options API)
 
-The following table maps the codes to their original full information strings.
+جدول زیر کدها را به رشته‌های کامل اطلاعات اصلی آن‌ها نگاشت می‌کند.
 
 <ErrorsTable kind="runtime" :errors="data.runtime" :highlight="highlight" />
 
-## Compiler Errors {#compiler-errors}
+## خطاهای کامپایلر {#compiler-errors}
 
-The following table provides a mapping of the production compiler error codes to their original messages.
+جدول زیر نگاشت کدهای خطای کامپایلر در پروداکشن به پیام‌های اصلی آن‌ها را ارائه می‌دهد.
 
 <ErrorsTable kind="compiler" :errors="data.compiler" :highlight="highlight" />
